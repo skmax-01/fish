@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grind Landing</title>
+
+    <!-- Google Fonts: Instrument Serif & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#FAF7F2',
+                        foreground: '#2B1810',
+                        terracotta: '#D4763E'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Instrument Serif"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-foreground font-sans antialiased overflow-x-hidden">
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-foreground/5 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="font-serif text-3xl tracking-tight">Grind.</a>
+            
+            <!-- Desktop links -->
+            <div class="hidden md:flex gap-8 font-medium">
+                <a href="#about" class="hover:text-terracotta transition-colors">About</a>
+                <a href="#menu" class="hover:text-terracotta transition-colors">Menu</a>
+                <a href="#visit" class="hover:text-terracotta transition-colors">Visit</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-toggle" class="md:hidden p-2 -mr-2 focus:outline-none" aria-label="Toggle menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden md:hidden bg-background border-b border-foreground/10 absolute top-full left-0 right-0 py-6 px-6 shadow-xl">
+            <div class="flex flex-col gap-6 text-xl font-serif tracking-wide">
+                <a href="#about" class="mobile-link hover:text-terracotta">About</a>
+                <a href="#menu" class="mobile-link hover:text-terracotta">Menu</a>
+                <a href="#visit" class="mobile-link hover:text-terracotta">Visit</a>
+            </div>
+        </div>
+    </nav>
+    <main class="max-w-6xl mx-auto px-6 pt-20">
+        <section class="min-h-screen flex flex-col justify-center py-12">
+            <div class="max-w-3xl">
+                <p class="text-xs sm:text-sm font-semibold tracking-widest uppercase text-foreground/60 mb-6 max-w-full overflow-hidden">
+                    A coffee shop for people who care about details.
+                </p>
+                <h1 class="font-serif text-6xl sm:text-8xl md:text-9xl lg:text-[10rem] xl:text-[11rem] leading-[0.95] sm:leading-none mb-8 tracking-tighter break-words w-full">
+                    Grind.
+                </h1>
+                <p class="text-xl md:text-2xl font-normal text-foreground/80 mb-12 max-w-xl leading-relaxed">
+                    Single-origin coffee. Considered interiors. Free wifi that actually works.
+                </p>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8">
+                    <a href="#visit" class="inline-flex justify-center items-center bg-terracotta text-white rounded-full px-8 py-4 font-medium hover:bg-opacity-90 transition-opacity duration-300">
+                        Find us
+                    </a>
+                    <a href="#menu" class="inline-flex justify-center items-center font-medium text-foreground hover:text-foreground/70 transition-colors duration-300 underline underline-offset-8 decoration-1 decoration-foreground/30 hover:decoration-foreground/70">
+                        See the menu
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 border-t border-foreground/10">
+            <h2 class="font-serif text-5xl md:text-6xl mb-12 tracking-tight">Why Grind</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24">
+                <div>
+                    <p class="text-lg leading-relaxed text-foreground/80">
+                        At Grind, coffee is more than just a morning ritual—it's a craft. We focus on showcasing the unique characteristics of single-origin beans, ethically sourced and roasted to highlight their natural profiles. We've built an environment tailored for designers, creatives, and anyone who appreciates considered details.
+                    </p>
+                </div>
+                <ul class="space-y-6 text-lg text-foreground/80">
+                    <li class="flex items-start">
+                        <span class="text-terracotta mr-4 text-xl leading-none">&bull;</span>
+                        <span>Ethically sourced, single-origin beans</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-terracotta mr-4 text-xl leading-none">&bull;</span>
+                        <span>Designed for long working sessions</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-terracotta mr-4 text-xl leading-none">&bull;</span>
+                        <span>Quiet hours, 2pm–5pm, Mon–Fri</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="py-24 border-t border-foreground/10">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-serif text-5xl md:text-6xl mb-16 tracking-tight text-center">The Menu</h2>
+                
+                <div class="space-y-6 max-w-2xl mx-auto">
+                    <!-- Menu Item -->
+                    <div class="flex items-baseline text-lg md:text-xl">
+                        <span class="font-medium tracking-wide">Espresso</span>
+                        <div class="flex-grow mx-4 border-b-2 border-dotted border-foreground/30 relative top-[-6px]"></div>
+                        <span class="font-medium tracking-wide">₹180</span>
+                    </div>
+                    <!-- Menu Item -->
+                    <div class="flex items-baseline text-lg md:text-xl">
+                        <span class="font-medium tracking-wide">Flat White</span>
+                        <div class="flex-grow mx-4 border-b-2 border-dotted border-foreground/30 relative top-[-6px]"></div>
+                        <span class="font-medium tracking-wide">₹220</span>
+                    </div>
+                    <!-- Menu Item -->
+                    <div class="flex items-baseline text-lg md:text-xl">
+                        <span class="font-medium tracking-wide">Pour Over</span>
+                        <div class="flex-grow mx-2 md:mx-4 border-b-2 border-dotted border-foreground/30 relative top-[-6px] min-w-[1rem]"></div>
+                        <span class="font-medium tracking-wide">₹280</span>
+                    </div>
+                    <!-- Menu Item -->
+                    <div class="flex items-baseline text-lg md:text-xl">
+                        <span class="font-medium tracking-wide">Cold Brew</span>
+                        <div class="flex-grow mx-2 md:mx-4 border-b-2 border-dotted border-foreground/30 relative top-[-6px] min-w-[1rem]"></div>
+                        <span class="font-medium tracking-wide">₹240</span>
+                    </div>
+                    <!-- Menu Item -->
+                    <div class="flex items-baseline text-lg md:text-xl">
+                        <span class="font-medium tracking-wide">Matcha Latte</span>
+                        <div class="flex-grow mx-2 md:mx-4 border-b-2 border-dotted border-foreground/30 relative top-[-6px] min-w-[1rem]"></div>
+                        <span class="font-medium tracking-wide">₹260</span>
+                    </div>
+                    <!-- Menu Item -->
+                    <div class="flex items-baseline text-lg md:text-xl">
+                        <span class="font-medium tracking-wide">Affogato</span>
+                        <div class="flex-grow mx-2 md:mx-4 border-b-2 border-dotted border-foreground/30 relative top-[-6px] min-w-[1rem]"></div>
+                        <span class="font-medium tracking-wide">₹320</span>
+                    </div>
+                </div>
+
+                <p class="text-center italic text-foreground/60 mt-16 text-sm">
+                    Prices include GST. Beans change weekly.
+                </p>
+            </div>
+        </section>
+        <!-- Contact Section -->
+        <section id="visit" class="py-24 border-t border-foreground/10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center">
+                <div>
+                    <h2 class="font-serif text-5xl md:text-6xl mb-8 tracking-tight">Come find us</h2>
+                    <p class="text-xl md:text-2xl font-normal text-foreground/80 mb-12 max-w-xl leading-relaxed">
+                        12, Design District, 2nd Floor.<br>
+                        Open 8am–8pm, closed Wednesdays.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-6">
+                        <a href="#" class="font-medium text-foreground hover:text-terracotta transition-colors duration-300 underline underline-offset-4 decoration-1 decoration-foreground/30 hover:decoration-terracotta">
+                            Instagram
+                        </a>
+                        <a href="#" class="font-medium text-foreground hover:text-terracotta transition-colors duration-300 underline underline-offset-4 decoration-1 decoration-foreground/30 hover:decoration-terracotta">
+                            Are.na
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-stone-200/60 aspect-video rounded-2xl flex items-center justify-center text-stone-500 font-medium text-lg">
+                    Map
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('mobile-menu-toggle');
+            const menu = document.getElementById('mobile-menu');
+            const links = document.querySelectorAll('.mobile-link');
+            
+            if (btn && menu) {
+                btn.addEventListener('click', () => {
+                    menu.classList.toggle('hidden');
+                });
+                
+                links.forEach(link => {
+                    link.addEventListener('click', () => {
+                        menu.classList.add('hidden');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
